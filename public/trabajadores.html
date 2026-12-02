@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trabajadores - Insertar y Listar</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="/index.html">Elecciones</a>
+      <div class="navbar-nav">
+        <a class="nav-link" href="/inicio.html">INICIO</a>
+        <a class="nav-link" href="/procesos.html">PROCESOS</a>
+        <a class="nav-link active" href="/trabajadores.html">TRABAJADORES</a>
+        <a class="nav-link" href="/sufragio.html">SUFRAGIO</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-4">
+    <h1 class="h3 mb-3">Trabajadores (Insertar / Listar)</h1>
+
+    <div id="alertaTrabajador" class="alert d-none" role="alert"></div>
+
+    <div class="card mb-4">
+      <div class="card-header fw-bold">Registrar Trabajador</div>
+      <div class="card-body">
+        <form id="formTrabajador" class="row g-3">
+          <div class="col-md-3">
+            <label for="dni" class="form-label">DNI</label>
+            <input type="text" id="dni" class="form-control" maxlength="15" required />
+          </div>
+
+          <div class="col-md-4">
+            <label for="apellidos" class="form-label">Apellidos</label>
+            <input type="text" id="apellidos" class="form-control" required />
+          </div>
+
+          <div class="col-md-5">
+            <label for="nombres" class="form-label">Nombres</label>
+            <input type="text" id="nombres" class="form-control" required />
+          </div>
+
+          <div class="col-md-4">
+            <label for="genero" class="form-label">Género</label>
+            <select id="genero" class="form-select" required>
+              <option value="">Seleccione...</option>
+              <option value="M">Masculino (M)</option>
+              <option value="F">Femenino (F)</option>
+              <option value="Otro">Otro</option>
+            </select>
+          </div>
+
+          <div class="col-md-4">
+            <label for="fechanacimiento" class="form-label">Fecha de Nacimiento</label>
+            <input type="date" id="fechanacimiento" class="form-control" required />
+          </div>
+
+          <div class="col-md-4">
+            <label for="tipocontrato" class="form-label">Tipo de Contrato</label>
+            <select id="tipocontrato" class="form-select" required>
+              <option value="">Seleccione...</option>
+              <option value="directo">directo</option>
+              <option value="tercero">tercero</option>
+            </select>
+          </div>
+
+          <div class="col-12 d-flex justify-content-end gap-2">
+            <button type="reset" class="btn btn-outline-secondary">Limpiar</button>
+            <button type="submit" id="btnGuardarTrabajador" class="btn btn-primary">Registrar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <h2 class="h5 mb-0">Listado de Trabajadores</h2>
+      <button type="button" id="btnRefrescarLista" class="btn btn-sm btn-outline-dark">Actualizar lista</button>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-striped table-bordered align-middle">
+        <thead class="table-dark">
+          <tr>
+            <th>ID</th>
+            <th>DNI</th>
+            <th>Apellidos</th>
+            <th>Nombres</th>
+            <th>Género</th>
+            <th>Fecha de Nacimiento</th>
+            <th>Tipo Contrato</th>
+          </tr>
+        </thead>
+        <tbody id="cuerpoTablaTrabajadores">
+          <tr>
+            <td colspan="7" class="text-center">Cargando trabajadores...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="/js/trabajadores.js"></script>
+</body>
+</html>
